@@ -1,4 +1,4 @@
-# CCD Orphanage Portal — User Manual
+# CENTRAL — User Manual
 
 > **Version:** 1.0 — March 2026
 > **System:** City Centre Dawah Expense Management Portal
@@ -45,7 +45,7 @@
 
 ## 1. Overview
 
-The CCD Orphanage Portal replaces the previous Excel workbook system for tracking expenses across City Centre Dawah's orphanages in **Uganda**, **Gambia**, and **Indonesia**.
+The CENTRAL replaces the previous Excel workbook system for tracking expenses across City Centre Dawah's orphanages in **Uganda**, **Gambia**, and **Indonesia**.
 
 **How it works:**
 
@@ -268,7 +268,7 @@ When your expense pushes a category's annual budget past a threshold, you will s
 
 ### 4.1 Logging In
 
-1. Open your browser and go to the system URL provided by your admin (e.g. `https://orphanages.ccdawah.org/admin/`)
+1. Open your browser and go to the system URL provided by your admin (e.g. `https://central.ccdawah.org/admin/`)
 2. Log in with your username and password
 3. Alternatively, click **"Sign in with Google"** if your admin has set up Google OAuth. This is available for `@ccdawah.org` email accounts only. New users with a valid `@ccdawah.org` Google account are auto-provisioned on first login.
 
@@ -635,4 +635,4 @@ A REST API exists for the planned Flutter mobile app. It uses token authenticati
 
 ---
 
-*This manual covers the CCD Orphanage Portal Phase 1 system. For technical setup, see [SETUP_GUIDE.md](SETUP_GUIDE.md). For deployment, see [DEPLOYMENT.md](DEPLOYMENT.md).*
+*This manual covers the CENTRAL Phase 1 system. For technical setup, see [SETUP_GUIDE.md](SETUP_GUIDE.md). For deployment, see [DEPLOYMENT.md](DEPLOYMENT.md).*

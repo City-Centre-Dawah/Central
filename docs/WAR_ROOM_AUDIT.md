@@ -1,4 +1,4 @@
-# War Room Audit — CCD Orphanage Portal
+# War Room Audit — CENTRAL
 
 **Date:** 2026-03-06
 **Audit scope:** Full codebase review — security, UX, architecture, product, QA
@@ -8,7 +8,7 @@
 
 ## App Summary
 
-**App Name:** CCD Orphanage Portal
+**App Name:** CENTRAL
 **Elevator Pitch:** Expense management system for City Centre Dawah's orphanages across 7 countries. Caretakers log expenses via WhatsApp/Telegram messages; UK admins review, approve, and report via Django Admin with budget tracking and PDF reports.
 
 **Target Audience:**

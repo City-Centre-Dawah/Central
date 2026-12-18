@@ -1,5 +1,5 @@
 """
-WSGI config for CCD Orphanage Portal.
+WSGI config for CENTRAL.
 """
 
 import os

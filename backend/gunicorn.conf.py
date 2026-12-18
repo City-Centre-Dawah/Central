@@ -1,5 +1,5 @@
 """
-Gunicorn configuration for CCD Orphanage Portal.
+Gunicorn configuration for CENTRAL.
 
 Usage:
     gunicorn config.wsgi:application -c gunicorn.conf.py
@@ -11,7 +11,7 @@ Or in systemd ExecStart:
 import multiprocessing
 
 # Socket
-bind = "unix:/opt/orphanage/Orphanages/backend/gunicorn.sock"
+bind = "unix:/opt/orphanage/Central/backend/gunicorn.sock"
 
 # Workers
 workers = min(multiprocessing.cpu_count() * 2 + 1, 4)  # Cap at 4 for 2GB droplet

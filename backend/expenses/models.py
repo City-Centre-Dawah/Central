@@ -1,5 +1,5 @@
 """
-Expense and budget models for CCD Orphanage Portal.
+Expense and budget models for CENTRAL.
 
 SiteBudget, Expense, Project, ProjectBudget, ProjectExpense, ExchangeRate
 — as specified in Strategic Architecture Report V3 Section 06.

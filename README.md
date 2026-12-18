@@ -1,4 +1,4 @@
-# CCD Orphanage Portal
+# CENTRAL
 
 Frontline expense management system for **City Centre Dawah's** orphanages in Uganda, Gambia, and Indonesia. Replaces the Excel workbook with a multi-site, multi-currency platform — caretakers log expenses via WhatsApp or Telegram, UK admins review via Django Admin.
 
@@ -145,7 +145,7 @@ Designed for "set and forget for 2 years" — no single-droplet MVP, no future m
 
 ```bash
 git clone <repo-url>
-cd Orphanages
+cd Central
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -237,7 +237,7 @@ celery -A config worker -l info
 ## Project Structure
 
 ```
-Orphanages/
+Central/
 ├── .env.example                          # Environment variable template
 ├── .gitignore                            # Python, Django, IDE ignores
 ├── CLAUDE.md                             # AI assistant context for the codebase

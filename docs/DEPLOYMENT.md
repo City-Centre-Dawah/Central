@@ -1,4 +1,4 @@
-# CCD Orphanage Portal — Production Deployment
+# CENTRAL — Production Deployment
 
 Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2-year operation without architectural changes.
 
@@ -48,15 +48,15 @@ Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2
 4. Clone repo and set up virtualenv:
    ```bash
    mkdir -p /opt/orphanage && cd /opt/orphanage
-   git clone <repo-url> Orphanages
+   git clone <repo-url> Central
    python3.11 -m venv venv
    source venv/bin/activate
-   pip install -r Orphanages/requirements.txt
+   pip install -r Central/requirements.txt
    ```
-5. Create `/opt/orphanage/Orphanages/.env` with production values (see section 5)
+5. Create `/opt/orphanage/Central/.env` with production values (see section 5)
 6. Initialise Django:
    ```bash
-   cd /opt/orphanage/Orphanages/backend
+   cd /opt/orphanage/Central/backend
    python manage.py migrate
    python manage.py seed_data
    python manage.py createsuperuser
@@ -76,9 +76,9 @@ Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2
    [Service]
    User=deploy
    Group=www-data
-   WorkingDirectory=/opt/orphanage/Orphanages/backend
+   WorkingDirectory=/opt/orphanage/Central/backend
    ExecStart=/opt/orphanage/venv/bin/gunicorn config.wsgi:application \
-       -c /opt/orphanage/Orphanages/backend/gunicorn.conf.py
+       -c /opt/orphanage/Central/backend/gunicorn.conf.py
    Restart=on-failure
    RestartSec=5
 
@@ -88,13 +88,13 @@ Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2
 8. Set up nginx:
    ```bash
    # Copy the provided config
-   sudo cp /opt/orphanage/Orphanages/docs/nginx.conf.example /etc/nginx/sites-available/orphanages
+   sudo cp /opt/orphanage/Central/docs/nginx.conf.example /etc/nginx/sites-available/orphanages
    sudo ln -sf /etc/nginx/sites-available/orphanages /etc/nginx/sites-enabled/
    sudo rm -f /etc/nginx/sites-enabled/default
    sudo nginx -t && sudo systemctl reload nginx
 
    # Set up SSL with Certbot
-   sudo certbot --nginx -d orphanages.ccdawah.org
+   sudo certbot --nginx -d central.ccdawah.org
    ```
 9. Enable and start services:
    ```bash
@@ -119,7 +119,7 @@ Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2
 
    [Service]
    User=deploy
-   WorkingDirectory=/opt/orphanage/Orphanages/backend
+   WorkingDirectory=/opt/orphanage/Central/backend
    ExecStart=/opt/orphanage/venv/bin/celery -A config worker -B -l info
    Restart=on-failure
    RestartSec=5
@@ -139,7 +139,7 @@ Scalable architecture: 2 droplets, managed PostgreSQL, DO Spaces. Designed for 2
 ```env
 DEBUG=False
 SECRET_KEY=<strong-random-key>
-ALLOWED_HOSTS=orphanages.ccdawah.org
+ALLOWED_HOSTS=central.ccdawah.org
 
 DATABASE_URL=postgres://user:pass@managed-db-host:25060/orphanage_db?sslmode=require
 REDIS_URL=redis://127.0.0.1:6379/0
@@ -163,7 +163,7 @@ TELEGRAM_BOT_TOKEN=<bot-token-from-botfather>
 TELEGRAM_WEBHOOK_SECRET=<secret-token-for-webhook-validation>
 
 # Google OAuth2 (admin SSO) — from Google Cloud Console
-# Callback URL: https://orphanages.ccdawah.org/google_sso/callback/
+# Callback URL: https://central.ccdawah.org/google_sso/callback/
 GOOGLE_OAUTH_CLIENT_ID=<client-id>
 GOOGLE_OAUTH_CLIENT_SECRET=<client-secret>
 GOOGLE_SSO_PROJECT_ID=<project-id>
@@ -184,7 +184,7 @@ After pushing code changes to main:
 
 **On the App droplet:**
 ```bash
-cd /opt/orphanage/Orphanages
+cd /opt/orphanage/Central
 git pull origin main
 source /opt/orphanage/venv/bin/activate
 pip install -r requirements.txt
@@ -198,7 +198,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 **On the Celery droplet:**
 ```bash
-cd /opt/orphanage/Orphanages
+cd /opt/orphanage/Central
 git pull origin main
 source /opt/orphanage/venv/bin/activate
 pip install -r requirements.txt
@@ -211,26 +211,26 @@ sudo systemctl restart orphanage-celery
 
 ## 7. Verification
 
-1. Health: `curl https://orphanages.ccdawah.org/health/` → `{"status":"ok"}`
-2. Static files: `curl -I https://orphanages.ccdawah.org/static/admin/css/base.css` → `200 OK`
-3. Admin: https://orphanages.ccdawah.org/admin/
-4. Reports dashboard: https://orphanages.ccdawah.org/reports/dashboard/
-5. PDF reports: https://orphanages.ccdawah.org/reports/monthly-summary/ and https://orphanages.ccdawah.org/reports/budget-vs-actual/
-6. Webhook (WhatsApp): Configure Meta Developer Dashboard webhook URL to `https://orphanages.ccdawah.org/webhooks/whatsapp/` and subscribe to "messages" field
+1. Health: `curl https://central.ccdawah.org/health/` → `{"status":"ok"}`
+2. Static files: `curl -I https://central.ccdawah.org/static/admin/css/base.css` → `200 OK`
+3. Admin: https://central.ccdawah.org/admin/
+4. Reports dashboard: https://central.ccdawah.org/reports/dashboard/
+5. PDF reports: https://central.ccdawah.org/reports/monthly-summary/ and https://central.ccdawah.org/reports/budget-vs-actual/
+6. Webhook (WhatsApp): Configure Meta Developer Dashboard webhook URL to `https://central.ccdawah.org/webhooks/whatsapp/` and subscribe to "messages" field
 7. Webhook (Telegram): Register webhook via Telegram Bot API:
    ```bash
    curl -X POST "https://api.telegram.org/bot<BOT_TOKEN>/setWebhook" \
-     -d "url=https://orphanages.ccdawah.org/webhooks/telegram/" \
+     -d "url=https://central.ccdawah.org/webhooks/telegram/" \
      -d "secret_token=<TELEGRAM_WEBHOOK_SECRET>"
    ```
-8. Google SSO: Verify OAuth2 callback URL `https://orphanages.ccdawah.org/google_sso/callback/` is in Google Cloud Console authorized redirect URIs
+8. Google SSO: Verify OAuth2 callback URL `https://central.ccdawah.org/google_sso/callback/` is in Google Cloud Console authorized redirect URIs
 9. Send test WhatsApp and Telegram messages; verify expenses appear in admin
 
 ---
 
 ## 8. Uptime Monitoring
 
-- UptimeRobot (free): monitor `https://orphanages.ccdawah.org/health/` every 5 min
+- UptimeRobot (free): monitor `https://central.ccdawah.org/health/` every 5 min
 - Alert via email or Telegram
 
 ---

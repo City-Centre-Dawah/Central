@@ -1,4 +1,4 @@
-# CLAUDE.md — CCD Orphanage Portal
+# CLAUDE.md — CENTRAL
 
 ## Project Overview
 

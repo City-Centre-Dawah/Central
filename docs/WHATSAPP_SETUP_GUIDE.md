@@ -382,11 +382,11 @@ The `.env` file lives at the **root of the project** (one level above `backend/`
 
 ```bash
 # Local
-nano /home/user/Orphanages/.env
+nano /home/user/Central/.env
 
 # Production (SSH in first)
 ssh your-username@your-server-ip
-nano /path/to/Orphanages/.env
+nano /path/to/Central/.env
 ```
 
 ### Add These Lines
@@ -437,7 +437,7 @@ redis-cli ping
 
 ```bash
 # Local (Docker)
-cd /home/user/Orphanages && docker compose up -d
+cd /home/user/Central && docker compose up -d
 
 # Production
 sudo systemctl start redis-server
@@ -447,7 +447,7 @@ sudo systemctl enable redis-server
 ### Verify Django can talk to Redis
 
 ```bash
-cd /home/user/Orphanages/backend
+cd /home/user/Central/backend
 python manage.py shell -c "from django.core.cache import cache; cache.set('test', 'ok'); print(cache.get('test'))"
 ```
 
@@ -461,7 +461,7 @@ Celery is the background worker that processes messages. Without it, messages ar
 
 **Local (new terminal):**
 ```bash
-cd /home/user/Orphanages/backend
+cd /home/user/Central/backend
 source ../venv/bin/activate
 celery -A config worker -l info
 ```
@@ -524,7 +524,7 @@ Categories are the labels like "Food", "Medical", "Education" that caretakers us
 
 **If empty**, run:
 ```bash
-cd /home/user/Orphanages/backend
+cd /home/user/Central/backend
 python manage.py seed_data
 ```
 
@@ -539,7 +539,7 @@ The system converts local currency (UGX/GMD/IDR) to British Pounds (GBP).
 
 **If empty**, run:
 ```bash
-cd /home/user/Orphanages/backend
+cd /home/user/Central/backend
 python manage.py seed_data
 ```
 

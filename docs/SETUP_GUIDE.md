@@ -1,6 +1,6 @@
-# CCD Orphanage Portal — Step-by-Step Setup Guide
+# CENTRAL — Step-by-Step Setup Guide
 
-This guide walks you through setting up the CCD Orphanage Portal from a completely blank computer. Every single step is spelled out. Do them in order. Do not skip ahead.
+This guide walks you through setting up the CENTRAL from a completely blank computer. Every single step is spelled out. Do them in order. Do not skip ahead.
 
 There are **6 phases**. You will complete one phase at a time. After each phase, you will verify that everything worked before moving on. Do NOT start the next phase until the current one is verified.
 
@@ -217,17 +217,17 @@ $ cd %USERPROFILE%
 This downloads the project code from GitHub onto your computer:
 
 ```
-$ git clone https://github.com/City-Centre-Dawah/Orphanages.git
+$ git clone https://github.com/City-Centre-Dawah/Central.git
 ```
 
-You should see output showing files being downloaded. When it finishes, there will be a new folder called `Orphanages`.
+You should see output showing files being downloaded. When it finishes, there will be a new folder called `Central`.
 
 ---
 
 ### Step 2.3 — Enter the project folder
 
 ```
-$ cd Orphanages
+$ cd Central
 ```
 
 Look at what is inside:
@@ -320,11 +320,11 @@ This should print something like `5.0.6` or `5.1.x`. Any 5.x version is correct.
 
 ### PHASE 2 — CHECKPOINT
 
-1. You are inside the `Orphanages` folder:
+1. You are inside the `Central` folder:
    ```
    $ pwd
    ```
-   Should end with `/Orphanages` (Mac/Linux) or `\Orphanages` (Windows).
+   Should end with `/Central` (Mac/Linux) or `\Central` (Windows).
 
 2. Virtual environment is active:
    ```
@@ -361,7 +361,7 @@ Look for the Docker whale icon in your menu bar (Mac) or system tray (Windows). 
 
 ### Step 3.2 — Start PostgreSQL and Redis
 
-Make sure you are in the `Orphanages` folder (NOT in `backend/`):
+Make sure you are in the `Central` folder (NOT in `backend/`):
 
 ```
 $ docker compose up -d
@@ -456,7 +456,7 @@ The `.env` file tells Django how to connect to the database, Redis, and other se
 $ cp .env.example .env
 ```
 
-This creates a file called `.env` in your project root (the `Orphanages` folder).
+This creates a file called `.env` in your project root (the `Central` folder).
 
 ---
 
@@ -527,7 +527,7 @@ You should see something like:
 -rw-r--r--  1 yourname  staff  578 Feb 26 14:30 .env
 ```
 
-The important thing is that the file exists and is in the `Orphanages/` folder (NOT inside `backend/`). Django's `settings.py` looks for it one level above `backend/`.
+The important thing is that the file exists and is in the `Central/` folder (NOT inside `backend/`). Django's `settings.py` looks for it one level above `backend/`.
 
 ---
 
@@ -585,7 +585,7 @@ You should see:
 manage.py
 ```
 
-If you get "No such file," you are in the wrong folder. Go back to `Orphanages/` and try `cd backend` again.
+If you get "No such file," you are in the wrong folder. Go back to `Central/` and try `cd backend` again.
 
 ---
 
@@ -756,11 +756,11 @@ If you see these numbers, the seed data is correct.
 ```
 $ pwd
 ```
-Should end with `Orphanages/backend`
+Should end with `Central/backend`
 
 Your terminal prompt should start with `(venv)`.
 
-If the virtual environment is not active, go back to the `Orphanages` folder and run:
+If the virtual environment is not active, go back to the `Central` folder and run:
 ```
 $ source venv/bin/activate     # Mac/Linux
 $ venv\Scripts\activate        # Windows
@@ -964,7 +964,7 @@ Open a brand new terminal window/tab:
 Navigate to the project and activate:
 
 ```
-$ cd ~/Orphanages          # or wherever you cloned it
+$ cd ~/Central          # or wherever you cloned it
 $ source venv/bin/activate # Mac/Linux
 $ venv\Scripts\activate    # Windows
 $ cd backend
@@ -1066,7 +1066,7 @@ For WhatsApp messages to create expenses, the sender's phone number must match a
 Since you may not have the Meta webhook set up yet, you can test the Celery task directly using Django's shell. Open a **third terminal** (or use the Django server terminal briefly by pressing `Ctrl+C` to stop it, then running the shell):
 
 ```
-$ cd ~/Orphanages
+$ cd ~/Central
 $ source venv/bin/activate
 $ cd backend
 $ python3 manage.py shell
@@ -1156,7 +1156,7 @@ When you are done working:
 2. **Stop Celery worker:** press `Ctrl + C` in terminal 2
 3. **Stop PostgreSQL and Redis:**
    ```
-   $ cd ~/Orphanages
+   $ cd ~/Central
    $ docker compose down
    ```
    (Use `docker compose stop` if you want to stop without removing containers — faster next start)
@@ -1171,14 +1171,14 @@ Every time you come back to work on the project:
 
 ```bash
 # Terminal 1: Start infrastructure + Django
-cd ~/Orphanages
+cd ~/Central
 docker compose up -d
 source venv/bin/activate
 cd backend
 python3 manage.py runserver
 
 # Terminal 2: Start Celery
-cd ~/Orphanages
+cd ~/Central
 source venv/bin/activate
 cd backend
 celery -A config worker -l info
@@ -1243,7 +1243,7 @@ Budget → Annotated with actual spend from expenses → Shows remaining + % use
 Your virtual environment is not active. Run `source venv/bin/activate` (Mac/Linux) or `venv\Scripts\activate` (Windows).
 
 ### "connection refused" or database errors
-Docker containers are not running. Run `docker compose up -d` from the `Orphanages` folder.
+Docker containers are not running. Run `docker compose up -d` from the `Central` folder.
 
 ### "port 5433 already in use"
 Something else is using port 5433. Either stop that process or change the port in `docker-compose.yml` and `.env`.

@@ -1,4 +1,4 @@
-"""Celery configuration for CCD Orphanage Portal."""
+"""Celery configuration for CENTRAL."""
 
 import os
 from celery import Celery
