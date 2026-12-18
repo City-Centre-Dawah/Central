@@ -1,4 +1,4 @@
-# CCD Orphanage Portal — Django Backend
+# CENTRAL — Django Backend
 # Python 3.11+
 
 Django>=5.0,<6.0

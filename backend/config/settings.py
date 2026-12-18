@@ -1,5 +1,5 @@
 """
-Django settings for CCD Orphanage Portal.
+Django settings for CENTRAL.
 
 Uses django-environ for environment variable loading.
 See .env.example for required variables.
@@ -58,12 +58,12 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://orphanages.ccdawah.org",
-    "https://*.orphanages.ccdawah.org",
+    "https://central.ccdawah.org",
+    "https://*.central.ccdawah.org",
 ]
 
 # Site URL for OG meta tags (absolute URLs required for social card previews)
-SITE_URL = env("SITE_URL", default="https://orphanages.ccdawah.org")
+SITE_URL = env("SITE_URL", default="https://central.ccdawah.org")
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
@@ -282,7 +282,7 @@ GOOGLE_SSO_ALLOWABLE_DOMAINS = ["ccdawah.org", "ccdawah.com", "orphanages.ccdawa
 GOOGLE_SSO_AUTO_CREATE_USERS = True  # Auto-provision on first Google login
 GOOGLE_SSO_AUTHENTICATION_BACKEND = "django.contrib.auth.backends.ModelBackend"
 GOOGLE_SSO_CALLBACK_DOMAIN = env(
-    "GOOGLE_SSO_CALLBACK_DOMAIN", default="orphanages.ccdawah.org"
+    "GOOGLE_SSO_CALLBACK_DOMAIN", default="central.ccdawah.org"
 )  # Explicit domain avoids X-Forwarded-Proto duplication issues
 GOOGLE_SSO_PRE_CREATE_CALLBACK = "core.sso_callbacks.pre_create_user"
 GOOGLE_SSO_PRE_LOGIN_CALLBACK = "core.sso_callbacks.pre_login_user"
@@ -291,7 +291,7 @@ GOOGLE_SSO_SHOW_FAILED_LOGIN_MESSAGE = True  # Show error messages on failed SSO
 
 # django-unfold admin theme
 UNFOLD = {
-    "SITE_TITLE": "CCD Orphanage Portal",
+    "SITE_TITLE": "CENTRAL",
     "SITE_HEADER": "City Centre Dawah",
     "SITE_SUBHEADER": "Expense Management System",
     "SITE_DROPDOWN": None,

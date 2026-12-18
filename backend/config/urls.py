@@ -1,5 +1,5 @@
 """
-URL configuration for CCD Orphanage Portal.
+URL configuration for CENTRAL.
 """
 
 from django.conf import settings

@@ -1,5 +1,5 @@
 """
-ASGI config for CCD Orphanage Portal.
+ASGI config for CENTRAL.
 
 For WebSocket support later, use: uvicorn config.asgi:application
 Currently runs same as WSGI; add protocol routing when needed.

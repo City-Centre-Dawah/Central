@@ -1,5 +1,5 @@
 """
-Core models for CCD Orphanage Portal.
+Core models for CENTRAL.
 
 Organisation, Site, User, BudgetCategory, FundingSource, ProjectCategory,
 SyncQueue, AuditLog — as specified in Strategic Architecture Report V3 Section 06.

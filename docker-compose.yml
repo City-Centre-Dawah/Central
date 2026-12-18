@@ -1,4 +1,4 @@
-# CCD Orphanage Portal — local development
+# CENTRAL — local development
 # PostgreSQL + Redis for Django backend
 
 services:

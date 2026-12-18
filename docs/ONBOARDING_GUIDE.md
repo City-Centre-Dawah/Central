@@ -1,4 +1,4 @@
-# CCD Orphanage Portal — Onboarding Guide
+# CENTRAL — Onboarding Guide
 
 > **Version:** 1.0 — March 2026
 > **Purpose:** Step-by-step methodology for onboarding new users onto the expense management system
